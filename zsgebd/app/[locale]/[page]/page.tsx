@@ -20,12 +20,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       id: s.id,
       title: (am && s.title_am) || s.title_en,
       text: s.starts_at
-        ? new Date(s.starts_at).toLocaleString(am ? "am-ET" : "en-GB", {
-            timeZone: "Africa/Addis_Ababa", calendar: "gregory",
-            dateStyle: "medium", timeStyle: "short" }) + " (EAT)"
+        ? new Date(s.starts_at).toLocaleString(am ? "am-ET-u-ca-gregory" : "en-GB", {
+            timeZone: "Africa/Addis_Ababa",
+            dateStyle: "medium",
+            timeStyle: "short",
+          }) + " (EAT)"
         : soon,
     }));
   }
+
   if (db && key === "speakers") {
     const { data } = await db.from("speakers").select("*").order("name");
     items = (data ?? []).map((s) => ({ id: s.id, title: s.name, text: s.bio ?? "" }));
@@ -35,17 +38,21 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <h1 className="text-3xl font-bold text-brand">{t[locale][key]}</h1>
       {key === "about" && (
-        <p className="mt-4">{am
-          ? "ZSGEBD በአማርኛ እና በእንግሊዝኛ የሚቀርብ የበይነመረብ ጉባኤ ነው። ምዝገባ ነፃ ነው።"
-          : "ZSGEBD is an online conference in Amharic and English. Registration is free."}</p>
+        <p className="mt-4">
+          {am
+            ? "ZSGEBD በአማርኛ እና በእንግሊዝኛ የሚቀርብ የበይነመረብ ጉባኤ ነው። ምዝገባ ነፃ ነው።"
+            : "ZSGEBD is an online conference in Amharic and English. Registration is free."}
+        </p>
       )}
       {key === "contact" && (
-        <p className="mt-4">{email
-          ? <a className="underline" href={`mailto:${email}`}>{email}</a>
-          : soon}</p>
+        <p className="mt-4">
+          {email ? <a className="underline" href={`mailto:${email}`}>{email}</a> : soon}
+        </p>
       )}
-      {(key === "schedule" || key === "speakers") && (
-        items.length === 0 ? <p className="mt-4">{soon}</p> : (
+      {(key === "schedule" || key === "speakers") &&
+        (items.length === 0 ? (
+          <p className="mt-4">{soon}</p>
+        ) : (
           <ul className="mt-4 space-y-3">
             {items.map((i) => (
               <li key={i.id} className="rounded border p-4">
@@ -54,8 +61,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               </li>
             ))}
           </ul>
-        )
-      )}
+        ))}
     </>
   );
 }
