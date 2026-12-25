@@ -6,3 +6,4 @@
 4. Create your account in Supabase (Authentication > Users), then run:
 
        insert into user_roles values ('YOUR-USER-ID', 'owner');
+Redeploy: Supabase connected.
