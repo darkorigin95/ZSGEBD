@@ -8,3 +8,4 @@
        insert into user_roles values ('YOUR-USER-ID', 'owner');
 Redeploy: Supabase connected.
 Supabase connected.
+public Supabase
