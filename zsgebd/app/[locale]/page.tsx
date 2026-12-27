@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { isLocale } from "@/lib/i18n";
 
+const tiktok = "https://vt.tiktok.com/ZS9m2SdrpjCf3-vyEH3/";
 const text = {
   en: { title: "Share your ideas. Learn from each other.",
-    intro: "ZSGEBD is an online conference where people come together to share ideas.",
-    date: "Date to be announced", button: "Register free",
+    intro: "ZSGEBD is a conference on social media where people come together to share ideas.",
+    date: "Date to be announced", button: "Register free", join: "Join us on TikTok",
     cards: [["Share", "Bring your idea and tell others about it."],
       ["Learn", "Hear how other people think."],
-      ["Join from anywhere", "Online, in Amharic and English."]] },
+      ["Join from anywhere", "On social media, in Amharic and English."]] },
   am: { title: "ሃሳብዎን ያካፍሉ። እርስ በእርስ ይማማሩ።",
-    intro: "ZSGEBD ሰዎች ሃሳብ ለመለዋወጥ የሚገናኙበት የበይነመረብ ጉባኤ ነው።",
-    date: "ቀኑ በቅርቡ ይገለጻል", button: "በነፃ ይመዝገቡ",
+    intro: "ZSGEBD ሰዎች ሃሳብ ለመለዋወጥ የሚገናኙበት በማህበራዊ ሚዲያ የሚካሄድ ጉባኤ ነው።",
+    date: "ቀኑ በቅርቡ ይገለጻል", button: "በነፃ ይመዝገቡ", join: "በቲክቶክ ይቀላቀሉን",
     cards: [["ያካፍሉ", "ሃሳብዎን ይዘው ይምጡና ለሌሎች ያካፍሉ።"],
       ["ይማሩ", "ሌሎች እንዴት እንደሚያስቡ ይስሙ።"],
-      ["ከየትም ይሳተፉ", "በበይነመረብ፣ በአማርኛ እና በእንግሊዝኛ።"]] },
+      ["ከየትም ይሳተፉ", "በማህበራዊ ሚዲያ፣ በአማርኛ እና በእንግሊዝኛ።"]] },
 };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -30,10 +31,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <h1 className="mt-3 text-4xl font-bold">{d.title}</h1>
         <p className="mt-4 text-lg">{d.intro}</p>
         <p className="mt-2">{d.date}</p>
-        <Link href={`/${lang}/register`}
-          className="mt-8 inline-block rounded-full bg-accent px-8 py-3 font-semibold text-ink">
-          {d.button}
-        </Link>
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <Link href={`/${lang}/register`}
+            className="rounded-full bg-accent px-8 py-3 font-semibold text-ink">{d.button}</Link>
+          <a href={tiktok} target="_blank" rel="noopener noreferrer"
+            className="rounded-full border border-white px-8 py-3 font-semibold">{d.join}</a>
+        </div>
       </section>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {d.cards.map(([head, body]) => (
