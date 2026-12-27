@@ -1,4 +1,44 @@
+import "../globals.css";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Noto_Sans_Ethiopic } from "next/font/google";
+import LangSwitch from "@/components/LangSwitch";
+import { isLocale, pages, t } from "@/lib/i18n";
+
+const font = Noto_Sans_Ethiopic({ subsets: ["ethiopic", "latin"], variable: "--font-ethiopic" });
+export const metadata = {
+  title: "ZSGEBD | Online conference",
+  description: "ZSGEBD is an online conference for sharing ideas, in Amharic and English.",
+  verification: { google: "yj4Ca-b0UA63VkejERYNmfWApTSIv0aCad3ZIm9aMUs" },
+};
+
+export default async function Layout({ children, params }:
+  { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const d = t[locale];
+  return (
+    <html lang={locale} className={font.variable}>
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{d.skip}</a>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
+          <Link href={`/${locale}`} className="text-xl font-bold text-brand">ZSGEBD</Link>
+          <nav className="order-last flex w-full justify-between sm:order-none sm:w-auto sm:gap-4">
+            {pages.map((p) => <Link key={p} href={`/${locale}/${p}`}>{d[p]}</Link>)}
+          </nav>
+          <div className="flex gap-4">
+            <Link href={`/${locale}/login`}>{locale === "am" ? "ግባ" : "Log in"}</Link>
+            <LangSwitch to={locale === "en" ? "am" : "en"} label={d.other} />
+          </div>
+        </header>
+        <main id="main" className="mx-auto w-full max-w-4xl flex-1 p-6">{children}</main>
         <footer className="flex gap-4 border-t p-4 text-sm">
           <span>© ZSGEBD</span>
-          <Link href={`/${locale}/faq`} className="underline">{locale === "am" ? "እንዴት እንደሚሳተፉ" : "How to Join & FAQ"}</Link>
+          <Link href={`/${locale}/faq`} className="underline">
+            {locale === "am" ? "እንዴት እንደሚሳተፉ" : "How to Join & FAQ"}
+          </Link>
         </footer>
+      </body>
+    </html>
+  );
+}
