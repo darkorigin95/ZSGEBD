@@ -6,7 +6,11 @@ import LangSwitch from "@/components/LangSwitch";
 import { isLocale, pages, t } from "@/lib/i18n";
 
 const font = Noto_Sans_Ethiopic({ subsets: ["ethiopic", "latin"], variable: "--font-ethiopic" });
-export const metadata = { title: "ZSGEBD", description: "Online conference" };
+export const metadata = {
+  title: "ZSGEBD | Online conference",
+  description: "ZSGEBD is an online conference for sharing ideas, in Amharic and English.",
+  verification: { google: "yj4Ca-b0UA63VkejERYNmfWApTSIv0aCad3ZIm9aMUs" },
+};
 
 export default async function Layout({ children, params }:
   { children: React.ReactNode; params: Promise<{ locale: string }> }) {
