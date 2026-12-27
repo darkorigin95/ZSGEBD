@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { isLocale } from "@/lib/i18n";
 
-const tiktok = "https://www.tiktok.com/@helanlina";
+const tiktok: string = ""; // put your TikTok profile link between the quotes later
 const text = {
   en: { title: "Share your ideas. Learn from each other.",
     intro: "ZSGEBD is a conference on social media where people come together to share ideas.",
@@ -34,8 +34,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="mt-8 flex flex-col items-center gap-3">
           <Link href={`/${lang}/register`}
             className="rounded-full bg-accent px-8 py-3 font-semibold text-ink">{d.button}</Link>
-          <a href={tiktok} target="_blank" rel="noopener noreferrer"
-            className="rounded-full border border-white px-8 py-3 font-semibold">{d.join}</a>
+          {tiktok && (
+            <a href={tiktok} target="_blank" rel="noopener noreferrer"
+              className="rounded-full border border-white px-8 py-3 font-semibold">{d.join}</a>
+          )}
         </div>
       </section>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
