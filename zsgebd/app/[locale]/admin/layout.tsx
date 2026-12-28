@@ -8,6 +8,7 @@ export default async function AdminLayout({ children, params }:
     [base, am ? "ምዝገባዎች" : "Registrations"],
     [`${base}/content`, am ? "ይዘት" : "Content"],
     [`${base}/news`, am ? "ዜና" : "News"],
+    [`${base}/messages`, am ? "መልዕክቶች" : "Messages"],
     [`${base}/live`, am ? "ቀጥታ ስርጭት" : "Go Live"],
   ];
   return (
@@ -15,9 +16,7 @@ export default async function AdminLayout({ children, params }:
       <nav className="flex flex-wrap gap-2">
         {links.map(([href, label]) => (
           <Link key={href} href={href}
-            className="rounded-full border border-brand px-4 py-2 font-semibold text-brand">
-            {label}
-          </Link>
+            className="rounded-full border border-brand px-4 py-2 font-semibold text-brand">{label}</Link>
         ))}
       </nav>
       {children}
