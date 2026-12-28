@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 let client: ReturnType<typeof supabase> | undefined;
@@ -42,7 +43,9 @@ export default function Login() {
       <div className="space-y-4">
         <p>{user}</p>
         {owner && <p className="font-semibold text-brand">{am ? "ባለቤት" : "Owner"}</p>}
-        <button onClick={signOut} className={button}>{am ? "ውጣ" : "Sign out"}</button>
+        {owner && <Link href={`/${am ? "am" : "en"}/admin/content`} className={`inline-block ${button}`}>
+          {am ? "የአስተዳደር ገጽ" : "Admin panel"}</Link>}
+        <div><button onClick={signOut} className={button}>{am ? "ውጣ" : "Sign out"}</button></div>
       </div>
     );
 
