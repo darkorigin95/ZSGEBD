@@ -22,6 +22,18 @@ function embed(link: string, host: string) {
 }
 const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
 
+function ethiopian(d: Date, am: boolean) {
+  const parts = new Intl.DateTimeFormat(`${am ? "am-ET" : "en-GB"}-u-ca-ethiopic`, {
+    timeZone: "Africa/Addis_Ababa", day: "numeric", month: "long", year: "numeric" }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value;
+  const local = new Date(d.getTime() + 3 * 3600000);
+  const hour = local.getUTCHours();
+  const clock = `${(hour + 6) % 12 || 12}:${String(local.getUTCMinutes()).padStart(2, "0")}`;
+  const i = hour < 6 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3;
+  const period = (am ? ["ሌሊት", "ጠዋት", "ከሰዓት", "ምሽት"] : ["night", "morning", "afternoon", "evening"])[i];
+  return `${get("day")} ${get("month")} ${get("year")}, ${clock} ${period}`;
+}
+
 export default async function Schedule({ params }: { params: Promise<{ locale: string }> }) {
   const am = (await params).locale === "am";
   const host = ((await headers()).get("host") ?? "").split(":")[0];
@@ -45,6 +57,7 @@ export default async function Schedule({ params }: { params: Promise<{ locale: s
               <h2 className="font-semibold">{title}</h2>
               {start && <p>{start.toLocaleString(am ? "am-ET-u-ca-gregory" : "en-GB", {
                 timeZone: "Africa/Addis_Ababa", dateStyle: "medium", timeStyle: "short" })} (EAT)</p>}
+              {start && <p className="text-sm">{am ? "በኢትዮጵያ አቆጣጠር፦ " : "Ethiopian: "}{ethiopian(start, am)}</p>}
               {start && end && <p className="flex flex-wrap gap-4 text-sm underline">
                 <a href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${stamp(start)}/${stamp(end)}`}
                   target="_blank" rel="noopener noreferrer">{am ? "ወደ Google Calendar ጨምር" : "Add to Google Calendar"}</a>
