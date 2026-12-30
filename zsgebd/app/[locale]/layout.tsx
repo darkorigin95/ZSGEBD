@@ -17,6 +17,7 @@ export default async function Layout({ children, params }:
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = t[locale];
+  const am = locale === "am";
   return (
     <html lang={locale} className={font.variable}>
       <body className="flex min-h-screen flex-col bg-paper font-sans text-ink">
@@ -25,19 +26,18 @@ export default async function Layout({ children, params }:
           <Link href={`/${locale}`} className="text-xl font-bold text-brand">ZSGEBD</Link>
           <nav className="order-last flex w-full flex-wrap justify-between gap-3 sm:order-none sm:w-auto sm:gap-4">
             {pages.map((p) => <Link key={p} href={`/${locale}/${p}`}>{d[p]}</Link>)}
-            <Link href={`/${locale}/news`}>{locale === "am" ? "ዜና" : "News"}</Link>
+            <Link href={`/${locale}/news`}>{am ? "ዜና" : "News"}</Link>
           </nav>
           <div className="flex gap-4">
-            <Link href={`/${locale}/login`}>{locale === "am" ? "ግባ" : "Log in"}</Link>
-            <LangSwitch to={locale === "en" ? "am" : "en"} label={d.other} />
+            <Link href={`/${locale}/login`}>{am ? "ግባ" : "Log in"}</Link>
+            <LangSwitch to={am ? "en" : "am"} label={d.other} />
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-4xl flex-1 p-6">{children}</main>
-        <footer className="flex gap-4 border-t p-4 text-sm">
+        <footer className="flex flex-wrap gap-4 border-t p-4 text-sm">
           <span>© ZSGEBD</span>
-          <Link href={`/${locale}/faq`} className="underline">
-            {locale === "am" ? "እንዴት እንደሚሳተፉ" : "How to Join & FAQ"}
-          </Link>
+          <Link href={`/${locale}/gallery`} className="underline">{am ? "ማዕከለ ፋይሎች" : "Gallery"}</Link>
+          <Link href={`/${locale}/faq`} className="underline">{am ? "እንዴት እንደሚሳተፉ" : "How to Join & FAQ"}</Link>
         </footer>
       </body>
     </html>
