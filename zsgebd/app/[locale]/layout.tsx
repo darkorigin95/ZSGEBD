@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Noto_Sans_Ethiopic } from "next/font/google";
 import LangSwitch from "@/components/LangSwitch";
+import Countdown from "@/components/Countdown";
 import { isLocale, pages, t } from "@/lib/i18n";
 
 const font = Noto_Sans_Ethiopic({ subsets: ["ethiopic", "latin"], variable: "--font-ethiopic" });
@@ -22,6 +23,7 @@ export default async function Layout({ children, params }:
     <html lang={locale} className={font.variable}>
       <body className="flex min-h-screen flex-col bg-paper font-sans text-ink">
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{d.skip}</a>
+        <Countdown am={am} />
         <header className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
           <Link href={`/${locale}`} className="text-xl font-bold text-brand">ZSGEBD</Link>
           <nav className="order-last flex w-full flex-wrap justify-between gap-3 sm:order-none sm:w-auto sm:gap-4">
