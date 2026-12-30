@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { isLocale } from "@/lib/i18n";
+import { supabase } from "@/lib/supabase";
+export const dynamic = "force-dynamic";
 
 const tiktok: string = ""; // put your TikTok profile link between the quotes later
 const text = {
@@ -21,6 +23,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   const lang = isLocale(locale) ? locale : "en";
   const d = text[lang];
+  const { data } = await supabase().from("settings").select("starts_at").eq("id", 1).maybeSingle();
+  const date = data?.starts_at
+    ? new Date(data.starts_at).toLocaleString(lang === "am" ? "am-ET-u-ca-gregory" : "en-GB",
+        { timeZone: "Africa/Addis_Ababa", dateStyle: "long", timeStyle: "short" }) + " (EAT)"
+    : d.date;
   return (
     <>
       <section className="rounded-3xl px-6 py-20 text-center text-white shadow-lg"
@@ -30,14 +37,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <p className="font-semibold text-accent">ZSGEBD</p>
         <h1 className="mt-3 text-4xl font-bold">{d.title}</h1>
         <p className="mt-4 text-lg">{d.intro}</p>
-        <p className="mt-2">{d.date}</p>
+        <p className="mt-2 font-semibold">{date}</p>
         <div className="mt-8 flex flex-col items-center gap-3">
           <Link href={`/${lang}/register`}
             className="rounded-full bg-accent px-8 py-3 font-semibold text-ink">{d.button}</Link>
-          {tiktok && (
-            <a href={tiktok} target="_blank" rel="noopener noreferrer"
-              className="rounded-full border border-white px-8 py-3 font-semibold">{d.join}</a>
-          )}
+          {tiktok && <a href={tiktok} target="_blank" rel="noopener noreferrer"
+            className="rounded-full border border-white px-8 py-3 font-semibold">{d.join}</a>}
         </div>
       </section>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
