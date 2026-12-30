@@ -5,6 +5,7 @@ export default async function AdminLayout({ children, params }:
   const am = (await params).locale === "am";
   const base = `/${am ? "am" : "en"}/admin`;
   const links = [
+    [`${base}/settings`, am ? "ቀን" : "Date"],
     [base, am ? "ምዝገባዎች" : "Registrations"],
     [`${base}/content`, am ? "ይዘት" : "Content"],
     [`${base}/news`, am ? "ዜና" : "News"],
