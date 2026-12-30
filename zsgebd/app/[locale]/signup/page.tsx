@@ -14,8 +14,9 @@ export default function Signup() {
     if (password.length < 8) return setMessage(am ? "የይለፍ ቃል ቢያንስ 8 ፊደላት ይሁን።" : "Use at least 8 characters.");
     const { error } = await supabase().auth.signUp({ email: email.trim(), password,
       options: { emailRedirectTo: `${location.origin}/${lang}/login` } });
-    setMessage(error ? error.message
-      : am ? "ማረጋገጫ ለማግኘት ኢሜይልዎን ይመልከቱ።" : "Check your email to confirm your account.");
+    setMessage(error ? error.message : am
+      ? "ማረጋገጫ ለማግኘት ኢሜይልዎን ይመልከቱ። ካላገኙት የSpam ማህደርን ይመልከቱ።"
+      : "Check your email to confirm your account. If you don't see it, check your Spam folder.");
   }
   const input = "mt-1 w-full rounded border p-2";
   return (
