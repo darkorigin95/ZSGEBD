@@ -9,6 +9,7 @@ export default async function AdminLayout({ children, params }:
     [`${base}/content`, am ? "ይዘት" : "Content"],
     [`${base}/news`, am ? "ዜና" : "News"],
     [`${base}/messages`, am ? "መልዕክቶች" : "Messages"],
+    [`${base}/uploads`, am ? "ፋይሎች" : "Uploads"],
     [`${base}/live`, am ? "ቀጥታ ስርጭት" : "Go Live"],
   ];
   return (
