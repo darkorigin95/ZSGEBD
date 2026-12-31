@@ -25,7 +25,10 @@ export default function Register() {
     setError("");
     const { error } = await db().from("registrations").insert({ name: n, email: e });
     setBusy(false);
-    if (!error) setDone(true);
+        if (!error) {
+      setDone(true);
+      fetch("/api/confirm", { method: "POST", body: JSON.stringify({ email: e, lang: am ? "am" : "en" }) });
+    }
     else if (error.code === "23505")
       setError(am ? "ይህ ኢሜይል አስቀድሞ ተመዝግቧል።" : "This email is already registered.");
     else setError(am ? "ምዝገባው አልተሳካም። እንደገና ይሞክሩ።" : "Registration failed. Please try again.");
