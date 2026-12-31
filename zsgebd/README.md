@@ -9,3 +9,4 @@
 Redeploy: Supabase connected.
 Supabase connected.
 public Supabase
+rebuild
