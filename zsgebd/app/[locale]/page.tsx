@@ -3,7 +3,7 @@ import { isLocale } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 export const dynamic = "force-dynamic";
 
-const tiktok: string = ""; // put your TikTok profile link between the quotes later
+const tiktok: string = "https://www.tiktok.com/@zsgebd2007_18et";
 const text = {
   en: { title: "Share your ideas. Learn from each other.",
     intro: "ZSGEBD is a conference on social media where people come together to share ideas.",
