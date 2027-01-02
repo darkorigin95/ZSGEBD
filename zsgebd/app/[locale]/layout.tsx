@@ -40,6 +40,8 @@ export default async function Layout({ children, params }:
           <span>© ZSGEBD</span>
           <Link href={`/${locale}/gallery`} className="underline">{am ? "ማዕከለ ፋይሎች" : "Gallery"}</Link>
           <Link href={`/${locale}/faq`} className="underline">{am ? "እንዴት እንደሚሳተፉ" : "How to Join & FAQ"}</Link>
+          <a href="https://www.tiktok.com/@zsgebd2007_18et" target="_blank"
+            rel="noopener noreferrer" className="underline">TikTok</a>
         </footer>
       </body>
     </html>
